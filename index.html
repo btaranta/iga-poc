@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iga</title><link rel="stylesheet" href="/style.css"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head>
+<body>
+<main>
+<section class="conversation">
+<div class="stage">
+  <div id="avatar"></div><div id="loading">Wczytuję awatara…</div>
+  <div class="status" role="status"><i id="dot"></i><span id="status">Uruchamianie AI…</span></div>
+  <button id="panelToggle" class="icon" aria-label="Ustawienia" aria-controls="panel" aria-expanded="false" title="Ustawienia">☰</button>
+  <div id="reaction" class="reaction" aria-live="polite"></div>
+  <div id="caption" aria-live="polite"></div>
+</div>
+<form id="form"><textarea id="message" rows="1" placeholder="Napisz do Igi…" aria-label="Wiadomość" maxlength="2000"></textarea><button id="mic" type="button" aria-label="Włącz mikrofon" aria-pressed="false" title="Mikrofon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0014 0v-1M12 19v3M9 22h6"/></svg></button><button id="send" type="submit" aria-label="Wyślij">↑</button></form>
+</section>
+<aside id="panel" inert aria-hidden="true">
+<div class="panel-top"><h2>Ustawienia</h2><button id="panelClose" class="icon" aria-label="Zamknij ustawienia">×</button></div>
+<details class="appearance"><summary>Wygląd postaci</summary><div id="appearanceEditor"><p>Wczytywanie edytora…</p></div></details><div class="separator"></div>
+<details class="appearance" open><summary>Model i głos</summary><label class="setting">Model rozmowy<select id="chatModel"></select></label><label class="setting">Model głosu<select id="voiceModel"></select></label><label class="setting">Głos<select id="voiceName"></select></label><button id="voicePreview" class="secondary">Próbka głosu</button></details>
+<details class="appearance" id="mind"><summary>Pamięć i inicjatywa</summary>
+<label for="initiative">Inicjatywa · <span id="pace"></span></label>
+<input id="initiative" type="range" min="0" max="100" step="5" style="width:100%">
+<p class="credit">Dwa modele proponują dalszy ciąg rozmowy. Iga wybiera wypowiedź, gest lub ciszę. Analiza rozmowy i wyszukiwanie korzystają z płatnego API OpenAI. Wyczyszczenie czatu zachowuje pamięć.</p>
+<label><input id="autoWeb" type="checkbox"> Iga może sama szukać w sieci</label><p class="credit">Do 3 wyszukiwań w ciągu godziny z uwzględnieniem Twoich zleceń. Inicjatywa na zero wyłącza spontaniczne reakcje.</p><div id="items"></div></details><button id="openPrompt" class="secondary">Edytuj prompt systemowy</button><div class="separator"></div><h3>Osobowość</h3><div id="traits"></div><button id="reset" class="secondary">Przywróć domyślne</button>
+<div class="separator"></div><h3>Widok</h3><div class="view"><button data-view="head">Twarz</button><button data-view="upper" class="selected">Portret</button><button data-view="full">Sylwetka</button></div>
+<h3>Głos i reakcje</h3><label class="voice"><input type="checkbox" id="voice" checked> Odpowiedzi głosowe AI</label><label class="voice"><input type="checkbox" id="captions"> Wyświetl napisy</label>
+<div class="quick"><button id="replay">Powtórz głos</button><button id="stopVoice">Zatrzymaj</button><button data-test="happy,thumbup,hip">Uśmiech</button><button data-test="neutral,handup,side">Pomachaj</button><button data-test="sad,none,straight">Smutek</button><button data-test="neutral,shrug,turn">Wzrusz ramionami</button></div>
+<div class="separator"></div><h3>Historia rozmowy</h3><div class="chat" id="chat" role="log"><div class="bubble iga"><b>Iga</b>Hej! Miło Cię widzieć. O czym dziś porozmawiamy?</div></div><button id="clear" class="secondary">Wyczyść rozmowę</button>
+<p class="credit">Avaturn · TalkingHead · OpenAI · lokalny Whisper</p>
+</aside>
+</main><dialog id="promptDialog"><div class="panel-top"><h2>Prompt systemowy</h2><button id="closePrompt" class="icon" aria-label="Zamknij prompt">×</button></div><p class="credit">Znaczniki {{personality}}, {{emoji}} i {{environment}} wstawiają bieżące ustawienia. Możesz edytować całość.</p><textarea id="systemPrompt" rows="18" maxlength="12000" aria-label="Prompt systemowy"></textarea><div class="dialog-actions"><button id="resetPrompt" class="secondary">Przywróć domyślny prompt</button><button id="savePrompt" class="secondary">Zapisz i zamknij</button></div></dialog><script src="/node_modules/onnxruntime-web/dist/ort.wasm.min.js"></script><script src="/node_modules/@ricky0123/vad-web/dist/bundle.min.js"></script><script type="module" src="/app.js"></script></body></html>
+
+

@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@ricky0123/vad-web": "^0.0.31",
+    "better-sqlite3": "^11.10.0",
+    "onnxruntime-web": "^1.31.1",
+    "three": "^0.186.0",
+    "ws": "^8.23.4"
+  }
+}
